@@ -1,0 +1,45 @@
+*{box-sizing:border-box;margin:0;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#070919;color:#eaf6ff;font-family:"Trebuchet MS",system-ui,sans-serif;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));overflow:auto;touch-action:pan-y}
+.scr{margin:auto;width:min(680px,100%);text-align:center;animation:in .25s}
+@keyframes in{from{opacity:0;transform:scale(.96)}}
+h1{font-size:clamp(40px,11vw,86px);font-style:italic;letter-spacing:4px;color:#fff;text-shadow:0 0 12px #0ef,0 0 40px #f2b,4px 4px 0 #72f;margin-bottom:20px}
+h2{font-size:30px;margin-bottom:14px;text-shadow:0 0 16px #0ef}
+button{font:bold 16px "Trebuchet MS",system-ui,sans-serif;color:#fff;background:#111638cc;border:2px solid #0ef;border-radius:10px;padding:12px 16px;margin:5px;box-shadow:0 0 12px #0ef6,inset 0 0 10px #0ef3;cursor:pointer;transition:transform .12s}
+button:hover,button:focus-visible{transform:translateY(-2px);border-color:#f2b}
+button:disabled{opacity:.35}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.col button{display:block;width:min(300px,100%);margin:8px auto}
+small{display:block;opacity:.75;font-size:12px}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
+.hud button{pointer-events:auto}
+#bar{flex:1;height:10px;border:1px solid #0ef;border-radius:9px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0ef,#f2b)}
+.pad{margin-top:auto;display:flex;justify-content:space-between}
+.pad button{width:72px;height:64px;touch-action:none}
+input[type=range]{width:220px}
+#ui:has(.scr){background:radial-gradient(circle at 50% 30%,#1a144a88,#070919dd);backdrop-filter:blur(2px)}
+h1{background:linear-gradient(100deg,#fff 20%,#0ef 40%,#f2b 60%,#fff 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 14px #0ef9) drop-shadow(4px 4px 0 #72f);animation:shine 4s linear infinite;padding:0 8px}
+@keyframes shine{to{background-position:-250% 0}}
+button{position:relative;overflow:hidden;background:linear-gradient(135deg,#1b2260ee,#0d1030ee);animation:rise .4s calc(var(--i,0)*35ms) backwards}
+button::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff5 50%,transparent 65%);transform:translateX(-120%);transition:transform .5s}
+button:hover::after,button:active::after{transform:translateX(120%)}
+button:active{transform:scale(.94)}
+.col button:first-of-type{border-color:#f2b;box-shadow:0 0 18px #f2b9,inset 0 0 14px #f2b4}
+.grid button{border-color:hsl(var(--h,190) 100% 60%);box-shadow:inset 0 -14px 24px hsl(var(--h,190) 100% 50%/.25),0 0 10px hsl(var(--h,190) 100% 60%/.4)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.same,.same button,.hud button,.pad button{animation:none}
+#bar{background:#0008;box-shadow:0 0 10px #0ef8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button{touch-action:manipulation;min-height:48px}
+button canvas{position:static;width:44px;height:44px;display:block;margin:0 auto 4px;pointer-events:none}
+#ui{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+p:has([data-a=buy]){position:sticky;top:0;z-index:2}
+.pad{touch-action:none}
+.pad button{width:88px;height:80px;font-size:26px}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}.pad button{width:76px}}
+@media(max-height:500px){h1{font-size:36px;margin-bottom:8px}h2{font-size:22px;margin-bottom:6px}.col button{display:inline-block;width:auto;min-width:160px;margin:4px}.pad button{height:64px}}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.tabs button{border-color:var(--c);box-shadow:none;padding:8px 12px;margin:3px;animation:none}
+.tabs button.on{background:var(--c);color:#070919;box-shadow:0 0 18px var(--c)}
